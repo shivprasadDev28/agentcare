@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentCare | Describe your symptoms, get a clear next step</title>
+  <meta name="description" content="AgentCare is a symptom-checking assistant that asks the follow-up questions that matter and explains likely conditions in plain language. It is not a diagnosis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/static/tw-config.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-white text-ink px-3 py-2 rounded-lg shadow-card">Skip to content</a>
+
+<header class="sticky top-0 z-30 bg-ink-50/90 backdrop-blur border-b border-ink-200/70">
+  <div class="mx-auto max-w-6xl px-5 h-16 flex items-center gap-6">
+    <a href="/" class="flex items-center gap-2 text-tide font-display font-extrabold text-xl tracking-tight" aria-label="AgentCare home">
+      <span id="logo" class="w-7 h-7"></span><span class="text-ink">AgentCare</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-ink-500 ml-4" aria-label="Page sections">
+      <a class="hover:text-ink" href="#problem">The problem</a>
+      <a class="hover:text-ink" href="#how">How it works</a>
+      <a class="hover:text-ink" href="#use">How to use</a>
+      <a class="hover:text-ink" href="#safety">Safety and limits</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2" id="nav-cta">
+      <a href="/login" class="px-3 py-2 text-sm font-semibold text-ink-700 hover:text-ink">Sign in</a>
+      <a href="/register" class="px-4 py-2 text-sm font-semibold rounded-[10px] bg-tide text-white hover:bg-tide-700 transition-colors">Create account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="mx-auto max-w-6xl px-5 pt-14 pb-20 lg:pt-20 grid lg:grid-cols-[1.02fr_.98fr] gap-12 items-center">
+    <div>
+      <h1 class="font-display font-extrabold text-[2.6rem] leading-[1.04] sm:text-6xl tracking-[-0.03em] text-ink">
+        Tell it what you feel. It asks what matters next.
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed text-ink-500 max-w-xl">
+        AgentCare understands everyday language, asks only the follow-up questions that help narrow things down,
+        and explains the most likely conditions in plain words. It checks for emergencies before anything else.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3" id="hero-cta">
+        <a href="/register" class="px-6 py-3.5 rounded-[12px] bg-tide text-white font-semibold hover:bg-tide-700 transition-colors shadow-card">Start a conversation</a>
+        <a href="#how" class="px-5 py-3.5 rounded-[12px] border border-ink-300 text-ink-700 font-semibold hover:bg-white transition-colors">See how it works</a>
+      </div>
+      <p class="mt-5 text-sm text-ink-400 max-w-md">General health information, not a diagnosis. This prototype runs on your own computer, so your chats stay in a local database.</p>
+    </div>
+
+    <!-- live-looking conversation: the differential board -->
+    <div class="relative" aria-label="Example conversation">
+      <div class="rounded-[20px] bg-white shadow-card border border-ink-200/70 p-4 sm:p-5 space-y-3.5">
+        <div class="flex justify-end"><p class="max-w-[85%] rounded-[18px] rounded-br-md bg-ink text-white px-4 py-2.5 text-[15px]">Fever, sore throat and body aches since yesterday. No cough.</p></div>
+        <ul class="text-[13px] text-ink-400 space-y-1 pl-1" aria-label="Agent steps">
+          <li class="flex items-center gap-2"><span class="text-tide">&#10003;</span> Checked for urgent warning signs</li>
+          <li class="flex items-center gap-2"><span class="text-tide">&#10003;</span> Understood: fever, sore throat, ache all over. Not present: cough</li>
+          <li class="flex items-center gap-2"><span class="text-tide">&#10003;</span> Ran the 5-model ensemble</li>
+        </ul>
+        <div class="rounded-[14px] bg-triage-50 border border-triage-300/70 p-3.5">
+          <p class="text-[15px] font-semibold text-ink">Do you also have swollen lymph nodes?</p>
+          <div class="mt-2.5 flex gap-2 text-sm font-semibold">
+            <span class="px-4 py-1.5 rounded-lg bg-triage text-ink">Yes</span>
+            <span class="px-4 py-1.5 rounded-lg bg-white border border-triage-300 text-ink-700">No</span>
+            <span class="px-4 py-1.5 rounded-lg bg-white border border-triage-300 text-ink-700">Not sure</span>
+          </div>
+          <p class="mt-2 text-xs text-triage-700">Question 2 of up to 5. Chosen because it best separates the top candidates.</p>
+        </div>
+        <div class="rounded-[14px] border border-ink-200 p-4">
+          <p class="text-sm font-semibold text-ink-700">Possible conditions so far</p>
+          <ul class="mt-3 space-y-3 num" id="demo-bars">
+            <li><div class="flex justify-between text-[15px]"><span class="font-semibold">Strep throat</span><span class="font-semibold">46%</span></div><div class="mt-1 h-2.5 rounded-full bg-ink-100"><div class="bar-fill h-full rounded-full bg-tide" style="width:46%"></div></div></li>
+            <li><div class="flex justify-between text-[15px]"><span>Mononucleosis</span><span>21%</span></div><div class="mt-1 h-2.5 rounded-full bg-ink-100"><div class="bar-fill h-full rounded-full bg-tide-200" style="width:21%;animation-delay:.12s"></div></div></li>
+            <li><div class="flex justify-between text-[15px]"><span>Flu</span><span>13%</span></div><div class="mt-1 h-2.5 rounded-full bg-ink-100"><div class="bar-fill h-full rounded-full bg-tide-200" style="width:13%;animation-delay:.24s"></div></div></li>
+          </ul>
+          <p class="mt-3 text-xs text-ink-400">Illustration of the interface. Real results depend on your answers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="bg-white border-y border-ink-200/70">
+    <div class="mx-auto max-w-6xl px-5 py-20 grid lg:grid-cols-[.9fr_1.1fr] gap-12">
+      <div>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">A symptom rarely points to just one condition.</h2>
+        <p class="mt-6 text-ink-500 leading-relaxed max-w-md">Search "fever and cough" and you get everything from a cold to something serious, in no useful order. Chatbots that answer from memory sound sure of themselves, yet can invent causes, doses and certainty.</p>
+        <dl class="mt-8 divide-y divide-ink-200 border-y border-ink-200 max-w-md num">
+          <div class="py-3.5 flex items-baseline gap-4"><dt class="font-display font-bold text-3xl w-24 shrink-0" data-meta="ambiguity">16%</dt><dd class="text-ink-500 text-[15px]">of symptom patterns in the reference data are shared by more than one disease.</dd></div>
+          <div class="py-3.5 flex items-baseline gap-4"><dt class="font-display font-bold text-3xl w-24 shrink-0" data-meta="diseases">483</dt><dd class="text-ink-500 text-[15px]">conditions covered, described through <span data-meta="symptoms">314</span> distinct symptoms.</dd></div>
+          <div class="py-3.5 flex items-baseline gap-4"><dt class="font-display font-bold text-3xl w-24 shrink-0" data-meta="rows">247k</dt><dd class="text-ink-500 text-[15px]">reference records used to learn symptom patterns.</dd></div>
+        </dl>
+      </div>
+      <div class="space-y-9 lg:pt-3">
+        <p class="text-sm font-semibold text-tide">What AgentCare does about it</p>
+        <div><h3 class="font-display font-bold text-2xl tracking-tight">It asks the question that helps most.</h3><p class="mt-2 text-ink-500 leading-relaxed">When the top candidates are close, it picks the single yes-or-no question that would separate them best, rather than running through a fixed checklist.</p></div>
+        <div><h3 class="font-display font-bold text-2xl tracking-tight">It shows odds, not verdicts.</h3><p class="mt-2 text-ink-500 leading-relaxed">You see a ranked list with probabilities that have been calibrated against held-out data, plus the symptoms behind each suggestion.</p></div>
+        <div><h3 class="font-display font-bold text-2xl tracking-tight">It checks its own writing.</h3><p class="mt-2 text-ink-500 leading-relaxed">The summary is written from a curated knowledge base. A verification step removes medicine doses, drug names, claims of certainty and anything the sources do not support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="mx-auto max-w-6xl px-5 py-20">
+    <div class="max-w-2xl">
+      <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Six agents, one conversation.</h2>
+      <p class="mt-5 text-ink-500 leading-relaxed">Each message passes through the same pipeline, and every step is recorded so you can see how a result was reached.</p>
+    </div>
+    <ol class="mt-12 grid gap-px bg-ink-200 border border-ink-200 rounded-[18px] overflow-hidden">
+      <li class="bg-ink-50 grid sm:grid-cols-[3rem_1fr_13rem] gap-x-5 gap-y-1 px-5 py-5"><span class="font-display font-bold text-tide text-xl num">1</span><div><h3 class="font-semibold text-lg">Safety check</h3><p class="text-ink-500 text-[15px] mt-1">Every message is scanned for emergency signs and crisis language before anything else happens.</p></div><span class="text-sm text-ink-400 sm:text-right">Rule-based</span></li>
+      <li class="bg-ink-50 grid sm:grid-cols-[3rem_1fr_13rem] gap-x-5 gap-y-1 px-5 py-5"><span class="font-display font-bold text-tide text-xl num">2</span><div><h3 class="font-semibold text-lg">Understanding your words</h3><p class="text-ink-500 text-[15px] mt-1">Everyday phrases such as "tummy ache" or "loose motions" become medical symptoms, including what you say you do not have.</p></div><span class="text-sm text-ink-400 sm:text-right">Language model + matcher</span></li>
+      <li class="bg-ink-50 grid sm:grid-cols-[3rem_1fr_13rem] gap-x-5 gap-y-1 px-5 py-5"><span class="font-display font-bold text-tide text-xl num">3</span><div><h3 class="font-semibold text-lg">Predicting</h3><p class="text-ink-500 text-[15px] mt-1">Five statistical models are combined with learned weights. The estimate is calibrated on held-out reference data, so "60%" means about 60% within that data, then it is filtered for your age and sex.</p></div><span class="text-sm text-ink-400 sm:text-right">Calibrated ensemble</span></li>
+      <li class="bg-ink-50 grid sm:grid-cols-[3rem_1fr_13rem] gap-x-5 gap-y-1 px-5 py-5"><span class="font-display font-bold text-tide text-xl num">4</span><div><h3 class="font-semibold text-lg">Asking</h3><p class="text-ink-500 text-[15px] mt-1">If the answer is still unclear, it asks the one question that best separates the leading conditions, at most five times.</p></div><span class="text-sm text-ink-400 sm:text-right">Information gain</span></li>
+      <li class="bg-ink-50 grid sm:grid-cols-[3rem_1fr_13rem] gap-x-5 gap-y-1 px-5 py-5"><span class="font-display font-bold text-tide text-xl num">5</span><div><h3 class="font-semibold text-lg">Explaining and looking up</h3><p class="text-ink-500 text-[15px] mt-1">Shows which of your symptoms support each condition and retrieves matching passages from the knowledge base.</p></div><span class="text-sm text-ink-400 sm:text-right">Retrieval (RAG)</span></li>
+      <li class="bg-ink-50 grid sm:grid-cols-[3rem_1fr_13rem] gap-x-5 gap-y-1 px-5 py-5"><span class="font-display font-bold text-tide text-xl num">6</span><div><h3 class="font-semibold text-lg">Writing and verifying</h3><p class="text-ink-500 text-[15px] mt-1">A language model drafts a short summary from those passages. A verifier strips doses, drug names, certainty and unsupported claims.</p></div><span class="text-sm text-ink-400 sm:text-right">Verification agent</span></li>
+    </ol>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section id="use" class="bg-white border-y border-ink-200/70">
+    <div class="mx-auto max-w-6xl px-5 py-20">
+      <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05] max-w-xl">How to use it</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-8">
+        <div><p class="font-display font-bold text-tide text-xl num">1</p><h3 class="mt-1 font-semibold text-lg">Create your account</h3><p class="mt-2 text-ink-500 text-[15px] leading-relaxed">Register with your age and sex. They are used to filter out conditions that do not apply to you and to tailor the explanation. Then sign in.</p></div>
+        <div><p class="font-display font-bold text-tide text-xl num">2</p><h3 class="mt-1 font-semibold text-lg">Describe how you feel</h3><p class="mt-2 text-ink-500 text-[15px] leading-relaxed">Write in your own words, as many symptoms as you like. Say what you do not have too, for example "headache but no fever".</p></div>
+        <div><p class="font-display font-bold text-tide text-xl num">3</p><h3 class="mt-1 font-semibold text-lg">Answer, then read your result</h3><p class="mt-2 text-ink-500 text-[15px] leading-relaxed">Tap Yes, No or Not sure on the follow-up questions. You get a ranked list, the reasons behind it, and guidance on when to see a doctor.</p></div>
+      </div>
+      <div class="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-3 max-w-4xl border-t border-ink-200 pt-8">
+        <p class="text-ink-500 text-[15px]"><b class="text-ink">Add context.</b> How long it has lasted and what makes it better or worse helps you describe things to a doctor.</p>
+        <p class="text-ink-500 text-[15px]"><b class="text-ink">Continue later.</b> Every conversation is saved. Open it from the sidebar and carry on where you stopped.</p>
+        <p class="text-ink-500 text-[15px]"><b class="text-ink">Start fresh.</b> Type "start over" in a chat to clear its symptoms, or begin a new chat.</p>
+        <p class="text-ink-500 text-[15px]"><b class="text-ink">Ask afterwards.</b> After a result you can ask about self-care or when to worry; answers come from the knowledge base.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section id="safety" class="mx-auto max-w-6xl px-5 py-20">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-10">
+      <div class="rounded-[18px] bg-signal-50 border border-signal-100 border-l-[6px] border-l-signal p-6 sm:p-8">
+        <h2 class="font-display font-bold text-3xl tracking-tight text-signal-700">When not to use a chat</h2>
+        <p class="mt-3 text-ink-700 leading-relaxed">Call your local emergency number (112 in India, 911 in the US) or go to the nearest emergency department for chest pain with breathlessness, trouble breathing, a drooping face or slurred speech, heavy bleeding, a seizure, or a severe allergic reaction.</p>
+        <p class="mt-3 text-ink-700 leading-relaxed">If you are thinking about harming yourself, please reach out now. In India, Tele-MANAS offers free support on 14416.</p>
+      </div>
+      <div>
+        <h2 class="font-display font-bold text-3xl tracking-tight">Limits you should know about</h2>
+        <ul class="mt-4 space-y-3 text-ink-500 text-[15px] leading-relaxed">
+          <li><b class="text-ink">It is not a diagnosis.</b> It compares your symptoms with patterns in reference data. It cannot examine you or run tests.</li>
+          <li><b class="text-ink">Coverage is limited.</b> It knows <span data-meta="diseases">483</span> conditions. Some that matter locally, such as dengue, malaria and typhoid, are not covered yet.</li>
+          <li><b class="text-ink">The numbers are lab numbers.</b> On held-out reference data the right condition is among the top three suggestions <span class="num font-semibold text-ink" data-meta="top3">95%</span> of the time with full symptom lists, and <span class="num font-semibold text-ink" data-meta="top3p">about 84%</span> when only three symptoms are given. The reference data is partly synthetic, so real-world accuracy will differ.</li>
+          <li><b class="text-ink">Medicine advice is deliberately absent.</b> No doses, no prescriptions. Ask a doctor or pharmacist.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-6xl px-5 py-16 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
+      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight max-w-xl">Ready when you are. Start by describing how you feel.</h2>
+      <a href="/register" id="foot-cta" class="self-start sm:self-auto px-6 py-3.5 rounded-[12px] bg-white text-ink font-semibold hover:bg-tide-100 transition-colors">Create your account</a>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-ink-50 border-t border-ink-200">
+  <div class="mx-auto max-w-6xl px-5 py-8 text-sm text-ink-400 flex flex-col md:flex-row gap-3 justify-between">
+    <p>AgentCare is a research prototype. It provides general information only and is not a substitute for professional medical advice.</p>
+    <p><span data-meta="llm_model">qwen2.5:3b-instruct</span> runs locally through Ollama.</p>
+  </div>
+</footer>
+<script src="/static/common.js"></script>
+<script src="/static/landing.js"></script>
+</body>
+</html>

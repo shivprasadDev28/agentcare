@@ -1,0 +1,30 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# User data: the app's database (accounts, sessions, chats) must never be published
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Large dataset (190 MB, over GitHub's limit); see data/README.txt for where to get it
+data/*.csv
+
+# Dependencies, builds, caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.expo/
+dist/
+build/
+
+# Editor / tooling scratch
+.notebook/
+*.log
+.DS_Store

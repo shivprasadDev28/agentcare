@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | AgentCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/static/tw-config.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="antialiased">
+<div class="min-h-screen grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+  <aside class="hidden lg:flex flex-col justify-between bg-ink text-white p-12">
+    <a href="/" class="flex items-center gap-2 font-display font-extrabold text-2xl tracking-tight"><span id="logo" class="w-8 h-8 text-tide-200"></span>AgentCare</a>
+    <div>
+      <p class="font-display font-bold text-4xl leading-[1.1] tracking-[-0.02em] max-w-md">Describe how you feel. Get a clear next step.</p>
+      <ul class="mt-8 space-y-3 text-ink-200 text-[15px] max-w-md">
+        <li class="flex gap-3"><span class="text-triage mt-0.5">&#9679;</span><span>Understands everyday wording and what you do not have</span></li>
+        <li class="flex gap-3"><span class="text-triage mt-0.5">&#9679;</span><span>Asks only the follow-up questions that narrow things down</span></li>
+        <li class="flex gap-3"><span class="text-triage mt-0.5">&#9679;</span><span>Flags emergencies first and never gives medicine doses</span></li>
+      </ul>
+    </div>
+    <p class="text-sm text-ink-300 max-w-md">General health information, not a diagnosis. In an emergency call 112 or your local number.</p>
+  </aside>
+  <main class="flex items-center justify-center px-5 py-10 sm:px-10">
+    <div class="w-full max-w-md">
+      <a href="/" class="lg:hidden flex items-center gap-2 font-display font-extrabold text-xl tracking-tight text-ink mb-8"><span id="logo-m" class="w-7 h-7 text-tide"></span>AgentCare</a>
+
+      <h1 class="font-display font-bold text-3xl tracking-tight">Create your account</h1>
+      <p class="mt-2 text-ink-500">It takes a minute. You will sign in on the next screen.</p>
+      <form id="register-form" class="mt-7 space-y-5" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-semibold text-ink-700">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required class="mt-1.5 w-full rounded-[10px] border border-ink-300 bg-white px-3.5 py-3 text-[15px] focus:border-tide focus:ring-2 focus:ring-tide/30 outline-none">
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-semibold text-ink-700">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required class="mt-1.5 w-full rounded-[10px] border border-ink-300 bg-white px-3.5 py-3 text-[15px] focus:border-tide focus:ring-2 focus:ring-tide/30 outline-none">
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-semibold text-ink-700">Password</label>
+          <div class="relative mt-1.5">
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pw-hint" class="w-full rounded-[10px] border border-ink-300 bg-white pl-3.5 pr-16 py-3 text-[15px] focus:border-tide focus:ring-2 focus:ring-tide/30 outline-none">
+            <button type="button" data-toggle="password" class="absolute inset-y-0 right-0 px-3.5 text-sm font-semibold text-ink-500 hover:text-ink">Show</button>
+          </div>
+          <p id="pw-hint" class="mt-1.5 text-xs text-ink-400">At least 8 characters, with a letter and a number.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="age" class="block text-sm font-semibold text-ink-700">Age</label>
+            <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" required class="mt-1.5 w-full rounded-[10px] border border-ink-300 bg-white px-3.5 py-3 text-[15px] focus:border-tide focus:ring-2 focus:ring-tide/30 outline-none num">
+          </div>
+          <div>
+            <label for="gender" class="block text-sm font-semibold text-ink-700">Sex</label>
+            <select id="gender" name="gender" required class="mt-1.5 w-full rounded-[10px] border border-ink-300 bg-white px-3 py-3 text-[15px] focus:border-tide focus:ring-2 focus:ring-tide/30 outline-none">
+              <option value="" disabled selected>Select</option>
+              <option value="female">Female</option><option value="male">Male</option>
+              <option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+        <p class="-mt-2 text-xs text-ink-400">Age and sex are used to hide conditions that do not apply to you and to tailor explanations.</p>
+        <label class="flex items-start gap-3 text-sm text-ink-500 leading-snug">
+          <input id="agree" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-ink-300 text-tide focus:ring-tide" required>
+          <span>I understand AgentCare gives general information, not a medical diagnosis, and that I should call emergency services in an emergency.</span>
+        </label>
+        <p id="error" class="hidden rounded-xl bg-signal-50 border border-signal-100 text-signal-700 px-4 py-3 text-sm" role="alert"></p>
+        <button id="submit" type="submit" class="w-full rounded-[10px] bg-tide text-white font-semibold py-3.5 hover:bg-tide-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2">Create account</button>
+      </form>
+      <p class="mt-6 text-sm text-ink-500">Already registered? <a class="font-semibold text-tide hover:underline" href="/login">Sign in</a></p>
+    </div>
+  </main>
+</div>
+<script src="/static/common.js"></script>
+<script src="/static/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "agentcare-ui-tests",
+  "private": true,
+  "scripts": { "test": "node auth.test.js && node ui.test.js" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}
